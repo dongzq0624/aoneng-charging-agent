@@ -48,6 +48,7 @@ import type {
 } from '../types';
 import MarkdownMessage from './MarkdownMessage.vue';
 import MessageContent from './MessageContent.vue';
+import ThemeToggle from './ThemeToggle.vue';
 
 interface SelectedSource {
   source: DocSource;
@@ -413,6 +414,7 @@ function sectionPathParts(value: unknown): string[] {
         <span><strong>奥能电源</strong><small>智能助手</small></span>
       </div>
       <div>
+        <ThemeToggle />
         <span>{{ props.session.user.displayName || props.session.user.username }}</span>
         <Button @click="emit('back')">
           <ArrowLeftOutlined /> <span>返回首页</span>

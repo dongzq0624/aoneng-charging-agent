@@ -17,6 +17,7 @@ import { formatCategoryLabel } from '../categoryLabels';
 import type { AuthSession, ChargerCategory, ChargerModel, ChargerStandard } from '../types';
 import AuthModal from './AuthModal.vue';
 import ProductCard from './ProductCard.vue';
+import ThemeToggle from './ThemeToggle.vue';
 
 type CategoryFilter = ChargerCategory | 'all';
 
@@ -128,6 +129,7 @@ function formatPrice(value: number | string | null): string {
           <a href="#service">服务保障</a>
         </nav>
         <div class="site-actions">
+          <ThemeToggle />
           <template v-if="session">
             <span class="user-name">{{ session.user.displayName || session.user.username }}</span>
             <Button type="text" @click="emit('logout')">退出</Button>

@@ -17,6 +17,7 @@ import type {
   CapacityScheme,
   TransformerType,
 } from '../types';
+import ThemeToggle from './ThemeToggle.vue';
 
 const emit = defineEmits<{
   (event: 'back'): void;
@@ -287,6 +288,7 @@ onBeforeUnmount(() => requestController?.abort());
         </a>
         <div class="capacity-header__actions">
           <span class="capacity-header__tag"><SafetyCertificateOutlined /> 容量测算工具</span>
+          <ThemeToggle />
           <Button type="text" @click="emit('back')"><ArrowLeftOutlined /> 返回产品首页</Button>
         </div>
       </div>
