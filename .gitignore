@@ -1,0 +1,66 @@
+# ===== 环境与密钥 =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# ===== Python / uv =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+agent-service/.python-version
+
+# ===== Node / pnpm / Vite =====
+node_modules/
+.pnpm-store/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+.vite/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ===== 日志与临时文件 =====
+*.log
+logs/
+log/
+tmp/
+temp/
+.cache/
+.screenshots/
+
+# ===== IDE 与系统文件 =====
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== 本地数据与运行产物 =====
+*.sqlite
+*.sqlite3
+*.db
+agent-service/data/cache/
+agent-service/data/tmp/
+deploy/milvus/volumes/
+deploy/postgres/volumes/
