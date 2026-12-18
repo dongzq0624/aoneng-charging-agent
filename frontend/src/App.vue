@@ -3,6 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 import { clearSession, readSession, saveSession } from './auth';
 import AdvisorPage from './components/AdvisorPage.vue';
+import CapacityPage from './components/CapacityPage.vue';
 import HomePage from './components/HomePage.vue';
 import type { AuthSession } from './types';
 
@@ -47,6 +48,7 @@ function sessionExpired() {
     @back="navigate('/')"
     @session-expired="sessionExpired"
   />
+  <CapacityPage v-else-if="path === '/capacity'" @back="navigate('/')" />
   <HomePage
     v-else
     :session="session"

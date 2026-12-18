@@ -144,3 +144,101 @@ export type AdditionalInfo =
   | { type: 'charger_models'; title: string; models: ChargerModel[] }
   | { type: 'stations'; title: string; stations: Station[] }
   | { type: 'tickets'; title: string; tickets: FaultTicket[] };
+
+export type TransformerType = 'dedicated' | 'shared';
+
+export interface CapacityScenarioConfig {
+  code: string;
+  name: string;
+  description: string;
+  simultaneity_factor: number;
+  power_factor: number;
+  load_rate: number;
+  charger_efficiency: number;
+  fixed_load_power_factor: number;
+  default_charger_power_kw: number;
+  min_transformer_kva: number;
+  max_transformer_kva: number;
+  sort_order: number;
+  enabled: boolean;
+}
+
+export interface CapacityCalculationRequest {
+  scene_code: string;
+  transformer_capacity_kva: number;
+  transformer_type: TransformerType;
+  fixed_load_kw: number;
+  parking_space_count?: number | null;
+  charger_powers_kw: number[];
+  simultaneity_factor?: number;
+  power_factor?: number;
+  load_rate?: number;
+  charger_efficiency?: number;
+}
+
+export interface CapacityInputSummary {
+  transformer_capacity_kva: number;
+  transformer_type: TransformerType;
+  fixed_load_kw: number;
+  parking_space_count: number | null;
+  charger_powers_kw: number[];
+}
+
+export interface BaseCapacitySummary {
+  transformer_capacity_kva: number;
+  usable_capacity_kva: number;
+  fixed_load_capacity_kva: number;
+  available_capacity_kva: number;
+}
+
+export interface CapacityCalculationStep {
+  order: number;
+  title: string;
+  formula: string;
+  substitution: string;
+  result: string;
+  unit: string | null;
+  description: string;
+}
+
+export interface SchemeTier {
+  charger_power_kw: number;
+  unit_required_capacity_kva: number;
+  count: number;
+  demand_capacity_kva: number;
+}
+
+export interface CapacityScheme {
+  strategy_code: string;
+  strategy_name: string;
+  description: string;
+  recommended: boolean;
+  tiers: SchemeTier[];
+  installable_count: number;
+  installed_power_kw: number;
+  total_charger_demand_kva: number;
+  remaining_capacity_kva: number;
+  capacity_utilization_percent: number;
+  transformer_load_rate_percent: number;
+  parking_space_count: number | null;
+  occupied_spaces: number;
+  remaining_spaces: number | null;
+  parking_limited: boolean;
+  steps: CapacityCalculationStep[];
+}
+
+export interface CapacityCalculationResponse {
+  scene: CapacityScenarioConfig;
+  inputs: CapacityInputSummary;
+  parameters: {
+    simultaneity_factor: number;
+    power_factor: number;
+    load_rate: number;
+    charger_efficiency: number;
+    fixed_load_power_factor: number;
+  };
+  base_capacity: BaseCapacitySummary;
+  schemes: CapacityScheme[];
+  warnings: string[];
+  assumptions: string[];
+}

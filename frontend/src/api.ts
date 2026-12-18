@@ -1,4 +1,7 @@
 import type {
+  CapacityCalculationRequest,
+  CapacityCalculationResponse,
+  CapacityScenarioConfig,
   ChargerCategory,
   ChargerModel,
   ChargerStandard,
@@ -70,6 +73,21 @@ export function listChargerModels(
   }
   const query = params.toString();
   return request<ChargerModel[]>(`/charger-models${query ? `?${query}` : ''}`, { signal });
+}
+
+export function listCapacityScenarios(signal?: AbortSignal): Promise<CapacityScenarioConfig[]> {
+  return request<CapacityScenarioConfig[]>('/capacity/scenarios', { signal });
+}
+
+export function calculateCapacity(
+  payload: CapacityCalculationRequest,
+  signal?: AbortSignal,
+): Promise<CapacityCalculationResponse> {
+  return request<CapacityCalculationResponse>('/capacity/calculate', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    signal,
+  });
 }
 
 export function listChatThreads(userId: number): Promise<ChatThread[]> {

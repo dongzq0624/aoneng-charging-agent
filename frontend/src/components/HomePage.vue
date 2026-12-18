@@ -124,6 +124,7 @@ function formatPrice(value: number | string | null): string {
         </a>
         <nav class="site-nav" aria-label="主导航">
           <a class="is-active" href="#products">充电桩产品</a>
+          <a href="/capacity">容量测算</a>
           <a href="#service">服务保障</a>
         </nav>
         <div class="site-actions">
@@ -158,6 +159,9 @@ function formatPrice(value: number | string | null): string {
             </Button>
             <a class="hero-link" href="#products">
               探索全系产品 <ArrowRightOutlined />
+            </a>
+            <a class="hero-link" href="/capacity">
+              容量测算 <ArrowRightOutlined />
             </a>
           </div>
           <div class="hero-stats">

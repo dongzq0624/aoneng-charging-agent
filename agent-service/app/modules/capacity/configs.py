@@ -1,0 +1,68 @@
+from .schemas import ScenarioConfigResponse
+
+DEFAULT_SCENARIOS: list[dict] = [
+    {
+        "code": "residential",
+        "name": "小区",
+        "description": "住宅小区私家车位与地库充电场景，夜间集中充电，同时系数适中。",
+        "simultaneity_factor": 0.60,
+        "power_factor": 0.95,
+        "load_rate": 0.80,
+        "charger_efficiency": 0.95,
+        "fixed_load_power_factor": 0.90,
+        "default_charger_power_kw": 7,
+        "min_transformer_kva": 10,
+        "max_transformer_kva": 50000,
+        "sort_order": 1,
+        "enabled": True,
+    },
+    {
+        "code": "mall",
+        "name": "商场",
+        "description": "商业综合体与商场停车场充电场景，负荷波动较大，单桩以交流或小功率直流为主。",
+        "simultaneity_factor": 0.55,
+        "power_factor": 0.92,
+        "load_rate": 0.80,
+        "charger_efficiency": 0.95,
+        "fixed_load_power_factor": 0.90,
+        "default_charger_power_kw": 7,
+        "min_transformer_kva": 10,
+        "max_transformer_kva": 50000,
+        "sort_order": 2,
+        "enabled": True,
+    },
+    {
+        "code": "public_station",
+        "name": "公共充电站",
+        "description": "城市公共充电站场景，直流快充为主，车辆周转率高。",
+        "simultaneity_factor": 0.70,
+        "power_factor": 0.95,
+        "load_rate": 0.85,
+        "charger_efficiency": 0.96,
+        "fixed_load_power_factor": 0.90,
+        "default_charger_power_kw": 60,
+        "min_transformer_kva": 10,
+        "max_transformer_kva": 100000,
+        "sort_order": 3,
+        "enabled": True,
+    },
+    {
+        "code": "highway",
+        "name": "高速公路",
+        "description": "高速服务区充电场景，节假日集中充电特征明显，同时系数较高。",
+        "simultaneity_factor": 0.80,
+        "power_factor": 0.95,
+        "load_rate": 0.85,
+        "charger_efficiency": 0.96,
+        "fixed_load_power_factor": 0.90,
+        "default_charger_power_kw": 120,
+        "min_transformer_kva": 10,
+        "max_transformer_kva": 100000,
+        "sort_order": 4,
+        "enabled": True,
+    },
+]
+
+
+def default_scenarios() -> list[ScenarioConfigResponse]:
+    return [ScenarioConfigResponse(**item) for item in DEFAULT_SCENARIOS]

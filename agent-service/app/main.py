@@ -66,6 +66,7 @@ def handle_exception(request: Request, exc: ApplicationError):
     )
 
 
+from app.modules.capacity.router import router as capacity_router
 from app.modules.charger_model.router import router as charger_model_router
 from app.modules.chat.router import router as chat_router
 from app.modules.chat_thread.router import router as chat_thread_router
@@ -77,6 +78,7 @@ app.include_router(chat_thread_router)
 app.include_router(charger_model_router)
 app.include_router(station_router)
 app.include_router(fault_ticket_router)
+app.include_router(capacity_router)
 
 if __name__ == "__main__":
     import sys
