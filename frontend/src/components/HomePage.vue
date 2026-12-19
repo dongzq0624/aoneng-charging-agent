@@ -2,12 +2,10 @@
 import { ref, watch } from 'vue';
 import { Alert, Button, Empty, Modal, Skeleton } from 'ant-design-vue';
 import {
-  AppstoreOutlined,
   ArrowRightOutlined,
   CheckCircleOutlined,
   CustomerServiceOutlined,
   LoginOutlined,
-  SafetyCertificateOutlined,
   ThunderboltFilled,
   ThunderboltOutlined,
 } from '@ant-design/icons-vue';
@@ -16,10 +14,13 @@ import { listChargerModels } from '../api';
 import { formatCategoryLabel } from '../categoryLabels';
 import type { AuthSession, ChargerCategory, ChargerModel, ChargerStandard } from '../types';
 import AuthModal from './AuthModal.vue';
+import CapacityPage from './CapacityPage.vue';
+import CasesPage from './CasesPage.vue';
 import ProductCard from './ProductCard.vue';
 import ThemeToggle from './ThemeToggle.vue';
 
 type CategoryFilter = ChargerCategory | 'all';
+type MainTab = 'products' | 'capacity' | 'cases' | 'contact';
 
 const STANDARD_OPTIONS: Array<{ label: ChargerStandard; value: ChargerStandard }> = [
   { label: '国标', value: '国标' },
@@ -38,14 +39,17 @@ const CATEGORY_OPTIONS: Array<{ label: string; value: CategoryFilter }> = [
 const props = defineProps<{
   session: AuthSession | null;
   initialAuthOpen?: boolean;
+  initialTab?: MainTab;
 }>();
 
 const emit = defineEmits<{
   (event: 'authenticated', session: AuthSession, continueToAdvisor?: boolean): void;
   (event: 'logout'): void;
   (event: 'consult'): void;
+  (event: 'tab-change', tab: MainTab): void;
 }>();
 
+const activeTab = ref<MainTab>(props.initialTab ?? 'products');
 const standard = ref<ChargerStandard>('国标');
 const category = ref<CategoryFilter>('all');
 const products = ref<ChargerModel[]>([]);
@@ -77,6 +81,20 @@ watch(
   },
   { immediate: true },
 );
+
+watch(
+  () => props.initialTab,
+  (tab) => {
+    if (tab) activeTab.value = tab;
+  },
+);
+
+function switchTab(tab: MainTab) {
+  const changed = activeTab.value !== tab;
+  activeTab.value = tab;
+  if (changed) emit('tab-change', tab);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
 function changeStandard(nextStandard: ChargerStandard) {
   if (standard.value === nextStandard) return;
@@ -120,13 +138,37 @@ function formatPrice(value: number | string | null): string {
     <header class="site-header">
       <div class="site-header__inner">
         <a class="brand" href="/" aria-label="奥能电源首页">
-          <span class="brand__mark"><ThunderboltFilled /></span>
-          <span><strong>奥能电源</strong><small>SMART CHARGING</small></span>
+          <img class="brand__logo" src="/logo.webp" alt="奥能电源" />
         </a>
         <nav class="site-nav" aria-label="主导航">
-          <a class="is-active" href="#products">充电桩产品</a>
-          <a href="/capacity">容量测算</a>
-          <a href="#service">服务保障</a>
+          <a
+            :class="{ 'is-active': activeTab === 'products' }"
+            href="#products"
+            @click.prevent="switchTab('products')"
+          >
+            充电桩产品
+          </a>
+          <a
+            :class="{ 'is-active': activeTab === 'capacity' }"
+            href="#capacity"
+            @click.prevent="switchTab('capacity')"
+          >
+            容量测算
+          </a>
+          <a
+            :class="{ 'is-active': activeTab === 'cases' }"
+            href="#cases"
+            @click.prevent="switchTab('cases')"
+          >
+            项目案例
+          </a>
+          <a
+            :class="{ 'is-active': activeTab === 'contact' }"
+            href="#contact"
+            @click.prevent="switchTab('contact')"
+          >
+            联系我们
+          </a>
         </nav>
         <div class="site-actions">
           <ThemeToggle />
@@ -142,7 +184,7 @@ function formatPrice(value: number | string | null): string {
     </header>
 
     <main>
-      <section class="intro-band">
+      <section v-if="activeTab === 'products'" class="intro-band">
         <div class="intro-band__content">
           <span class="hero-eyebrow">
             <ThunderboltOutlined /> 智慧充电 · 全场景产品矩阵
@@ -162,7 +204,7 @@ function formatPrice(value: number | string | null): string {
             <a class="hero-link" href="#products">
               探索全系产品 <ArrowRightOutlined />
             </a>
-            <a class="hero-link" href="/capacity">
+            <a class="hero-link" href="#capacity" @click.prevent="switchTab('capacity')">
               容量测算 <ArrowRightOutlined />
             </a>
           </div>
@@ -189,7 +231,7 @@ function formatPrice(value: number | string | null): string {
         </div>
       </section>
 
-      <section id="products" class="products-section">
+      <section v-if="activeTab === 'products'" id="products" class="products-section">
         <div class="products-heading">
           <div>
             <h2>充电桩产品</h2>
@@ -256,18 +298,52 @@ function formatPrice(value: number | string | null): string {
         <Empty v-else description="该类型暂时没有可展示的产品" />
       </section>
 
-      <section id="service" class="service-strip">
-        <div class="service-card">
-          <span class="service-card__icon"><AppstoreOutlined /></span>
-          <div><strong>多场景覆盖</strong><span>交流、直流、群充与储充全系列产品矩阵</span></div>
-        </div>
-        <div class="service-card">
-          <span class="service-card__icon"><SafetyCertificateOutlined /></span>
-          <div><strong>参数透明清晰</strong><span>功率、接口、防护等级与安装条件一目了然</span></div>
-        </div>
-        <div class="service-card">
-          <span class="service-card__icon"><CustomerServiceOutlined /></span>
-          <div><strong>智能助手全程陪伴</strong><span>选型、找桩、电价查询与故障报修一站式服务</span></div>
+      <CapacityPage v-if="activeTab === 'capacity'" />
+      <CasesPage v-if="activeTab === 'cases'" />
+
+      <section v-if="activeTab === 'contact'" id="contact" class="contact-section">
+        <div class="contact-card">
+          <div class="contact-card__head">
+            <span class="contact-card__icon"><CustomerServiceOutlined /></span>
+            <div>
+              <h2>联系我们</h2>
+              <p>售前选型、商务合作与售后服务，欢迎随时联系奥能电源</p>
+            </div>
+          </div>
+          <div class="contact-grid">
+            <div class="contact-item">
+              <span>总机</span>
+              <strong>0571-8896 6622 / 0571-8797 6327</strong>
+            </div>
+            <div class="contact-item">
+              <span>商务部</span>
+              <strong>18969902256</strong>
+            </div>
+            <div class="contact-item">
+              <span>海外事业部</span>
+              <strong>0571-8738 3609</strong>
+            </div>
+            <div class="contact-item">
+              <span>售后专线</span>
+              <strong>400 880 9072</strong>
+            </div>
+            <div class="contact-item">
+              <span>邮箱</span>
+              <strong>market@on-eps.com</strong>
+            </div>
+            <div class="contact-item">
+              <span>网址</span>
+              <strong>www.aonenhgz.com</strong>
+            </div>
+            <div class="contact-item">
+              <span>总部</span>
+              <strong>杭州市拱墅区侯圣街99号4幢15楼</strong>
+            </div>
+            <div class="contact-item">
+              <span>制造基地</span>
+              <strong>杭州市余杭区仁和街道奉欣路96号</strong>
+            </div>
+          </div>
         </div>
       </section>
     </main>

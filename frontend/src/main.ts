@@ -6,16 +6,16 @@ import { initTheme, useTheme } from './theme';
 import './styles.css';
 
 const DARK_TOKENS = {
-  colorPrimary: '#2ee6c5',
-  colorInfo: '#22d3ee',
+  colorPrimary: '#0047BB',
+  colorInfo: '#3B7BFF',
   colorSuccess: '#5cf2a8',
   colorWarning: '#ffc15e',
   colorError: '#ff6b85',
   colorBgBase: '#050b14',
   colorBgContainer: '#0a1627',
   colorBgElevated: '#0e1d33',
-  colorBorder: 'rgba(125, 211, 252, 0.18)',
-  colorBorderSecondary: 'rgba(125, 211, 252, 0.12)',
+  colorBorder: 'rgba(125, 173, 252, 0.18)',
+  colorBorderSecondary: 'rgba(125, 173, 252, 0.12)',
   colorText: '#e9f5ff',
   colorTextSecondary: '#b6cbe0',
   colorTextTertiary: '#8098b3',
@@ -25,8 +25,8 @@ const DARK_TOKENS = {
 };
 
 const LIGHT_TOKENS = {
-  colorPrimary: '#0d9488',
-  colorInfo: '#0e8fa8',
+  colorPrimary: '#0047BB',
+  colorInfo: '#1A5FE0',
   colorSuccess: '#16a34a',
   colorWarning: '#d97706',
   colorError: '#dc2626',

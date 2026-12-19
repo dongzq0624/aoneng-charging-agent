@@ -23,7 +23,6 @@ import {
   PlusOutlined,
   SendOutlined,
   StopOutlined,
-  ThunderboltFilled,
   ThunderboltOutlined,
   ToolOutlined,
 } from '@ant-design/icons-vue';
@@ -410,8 +409,7 @@ function sectionPathParts(value: unknown): string[] {
   <div class="advisor-page">
     <header class="advisor-header">
       <div class="brand">
-        <span class="brand__mark"><ThunderboltFilled /></span>
-        <span><strong>奥能电源</strong><small>智能助手</small></span>
+        <img class="brand__logo" src="/logo.webp" alt="奥能电源" />
       </div>
       <div>
         <ThemeToggle />

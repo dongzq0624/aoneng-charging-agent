@@ -41,8 +41,34 @@ SAFETY_PATTERNS = (
 SAFETY_RESPONSE = (
     "请立即停止充电并远离设备，不要触碰充电枪和桩体。"
     "如出现冒烟、起火、漏电或人员受伤，请先确保人身安全，必要时拨打 119，并联系站点运维人员处理。"
-    "已为您登记转接人工服务。"
+    "如需人工协助，请拨打售后专线 400 880 9072。"
 )
+
+# 转人工时展示的公司联系方式
+COMPANY_CONTACT_TEXT = (
+    "如需人工协助，请联系奥能电源：\n\n"
+    "- **总机**：0571-8896 6622 / 0571-8797 6327\n"
+    "- **商务部**：18969902256\n"
+    "- **海外事业部**：0571-8738 3609\n"
+    "- **售后专线**：400 880 9072\n"
+    "- **邮箱**：market@on-eps.com\n"
+    "- **网址**：www.aonenhgz.com\n"
+    "- **总部**：杭州市拱墅区侯圣街99号4幢15楼\n"
+    "- **制造基地**：杭州市余杭区仁和街道奉欣路96号"
+)
+
+HUMAN_HANDOFF_PATTERNS = (
+    r"转人工",
+    r"人工客服",
+    r"人工服务",
+    r"找人工",
+    r"联系人工",
+    r"真人客服",
+)
+
+
+def is_human_handoff_query(query: str) -> bool:
+    return any(re.search(pattern, query) for pattern in HUMAN_HANDOFF_PATTERNS)
 
 
 class IntentRouter:
@@ -67,7 +93,11 @@ class IntentRouter:
             if intent:
                 return response_by_social_intent(intent)
 
-            # 3.基于模型识别意图
+            # 3.明确要求人工客服
+            if is_human_handoff_query(query):
+                return RouteResult(intent="human_handoff", reason="用户明确要求人工客服")
+
+            # 4.基于模型识别意图
             result: RouteResult = self.route_model.invoke(
                 [
                     SystemMessage(content=SYSTEM_PROMPT),

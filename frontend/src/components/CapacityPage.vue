@@ -2,11 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
 import { Alert, Button, Drawer, InputNumber, Spin } from 'ant-design-vue';
 import {
-  ArrowLeftOutlined,
   ArrowRightOutlined,
   CheckCircleOutlined,
-  SafetyCertificateOutlined,
-  ThunderboltFilled,
   ThunderboltOutlined,
 } from '@ant-design/icons-vue';
 
@@ -17,11 +14,6 @@ import type {
   CapacityScheme,
   TransformerType,
 } from '../types';
-import ThemeToggle from './ThemeToggle.vue';
-
-const emit = defineEmits<{
-  (event: 'back'): void;
-}>();
 
 const MAX_POWER_TIERS = 3;
 const POWER_PRESETS = [7, 11, 22, 60, 120, 240, 480];
@@ -279,22 +271,8 @@ onBeforeUnmount(() => requestController?.abort());
 </script>
 
 <template>
-  <div class="capacity-page">
-    <header class="capacity-header">
-      <div class="capacity-header__inner">
-        <a class="brand" href="/" aria-label="奥能电源首页" @click.prevent="emit('back')">
-          <span class="brand__mark"><ThunderboltFilled /></span>
-          <span><strong>奥能电源</strong><small>SMART CHARGING</small></span>
-        </a>
-        <div class="capacity-header__actions">
-          <span class="capacity-header__tag"><SafetyCertificateOutlined /> 容量测算工具</span>
-          <ThemeToggle />
-          <Button type="text" @click="emit('back')"><ArrowLeftOutlined /> 返回产品首页</Button>
-        </div>
-      </div>
-    </header>
-
-    <main class="capacity-main">
+  <div class="capacity-tab">
+    <div class="capacity-main">
       <section class="capacity-hero">
         <span class="hero-eyebrow"><ThunderboltOutlined /> CAPACITY PLANNER</span>
         <h1>充电桩<em>容量测算</em></h1>
@@ -753,7 +731,7 @@ onBeforeUnmount(() => requestController?.abort());
           </div>
         </section>
       </div>
-    </main>
+    </div>
 
     <Drawer
       v-model:open="traceDrawerOpen"

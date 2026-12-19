@@ -6,7 +6,7 @@ from langgraph.types import Command
 from .charger_advisor import init_charger_advisor
 from .chitchat import init_chitchat_node
 from .fault_repair import init_fault_repair, ticket_confirm_node
-from .intent_router import router
+from .intent_router import COMPANY_CONTACT_TEXT, router
 from .schemas import ChargerAgentState, Intent
 from .station_service import init_station_service
 
@@ -66,10 +66,8 @@ def human_handoff_node(state: ChargerAgentState):
     return {
         "messages": [
             AIMessage(
-                content=(
-                    "已为您转接人工客服，请稍候。"
-                    "如涉及设备冒烟、起火、漏电等紧急情况，请立即远离设备并拨打 119。"
-                )
+                content=COMPANY_CONTACT_TEXT
+                + "\n\n如涉及设备冒烟、起火、漏电等紧急情况，请立即远离设备并拨打 119。"
             )
         ],
         "last_additional_info": [],
