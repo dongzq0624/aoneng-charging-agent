@@ -1078,6 +1078,284 @@ a {
   color: #0047bb;
 }
 
+/* ===== 走进奥能 ===== */
+.about-stats {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.about-stat {
+  align-items: center;
+  background: linear-gradient(160deg, rgba(14, 29, 51, 0.85), rgba(7, 16, 29, 0.88));
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.about-stat strong {
+  color: var(--cyan);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.about-stat span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about-board {
+  background: linear-gradient(160deg, rgba(14, 29, 51, 0.85), rgba(7, 16, 29, 0.88));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 28px;
+}
+
+.about-section h2 {
+  align-items: center;
+  color: var(--text);
+  display: flex;
+  font-size: 20px;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.about-section h2 .anticon {
+  color: var(--cyan);
+}
+
+.about-section h3 {
+  color: var(--text);
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+
+.about-section p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0 0 12px;
+}
+
+.about-motto {
+  color: var(--teal) !important;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 14px 0 0 !important;
+}
+
+.about-culture {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 8px;
+}
+
+.about-culture__item {
+  align-items: center;
+  background: rgba(59, 123, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 12px;
+  text-align: center;
+}
+
+.about-culture__item strong {
+  color: var(--cyan);
+  font-size: 18px;
+}
+
+.about-culture__item span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.about-patents {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 20px;
+}
+
+.about-patent {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 8px;
+}
+
+.about-patent strong {
+  color: var(--cyan);
+  font-size: 20px;
+}
+
+.about-patent span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about-columns {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-list {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-pills span {
+  background: rgba(59, 123, 255, 0.1);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text);
+  font-size: 12px;
+  padding: 6px 12px;
+}
+
+.about-areas {
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.about-areas strong {
+  color: var(--text);
+  margin-right: 8px;
+}
+
+.about-subtitle {
+  margin-top: 22px !important;
+}
+
+.about-systems {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.about-system {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.about-system strong {
+  color: var(--cyan);
+  font-size: 13px;
+}
+
+.about-system span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.about-timeline {
+  display: grid;
+  gap: 8px 26px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.about-timeline__item {
+  align-items: baseline;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.about-timeline__item strong {
+  color: var(--cyan);
+  flex: 0 0 44px;
+  font-size: 14px;
+}
+
+.about-timeline__item span {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+:root[data-theme="light"] .about-stat,
+:root[data-theme="light"] .about-board {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(243, 249, 255, 0.94));
+  border-color: rgba(15, 58, 95, 0.12);
+}
+
+:root[data-theme="light"] .about-culture__item,
+:root[data-theme="light"] .about-patent,
+:root[data-theme="light"] .about-system,
+:root[data-theme="light"] .about-pills span {
+  background: rgba(0, 71, 187, 0.05);
+  border-color: rgba(15, 58, 95, 0.12);
+}
+
+@media (max-width: 1024px) {
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .about-patents {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .about-board {
+    gap: 22px;
+    padding: 18px;
+  }
+
+  .about-stats {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-patents {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-culture,
+  .about-columns,
+  .about-timeline,
+  .about-systems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ===== 联系我们 ===== */
 .contact-section {
   margin: 0 auto;

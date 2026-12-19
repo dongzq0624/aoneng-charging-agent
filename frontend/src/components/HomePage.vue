@@ -14,13 +14,14 @@ import { listChargerModels } from '../api';
 import { formatCategoryLabel } from '../categoryLabels';
 import type { AuthSession, ChargerCategory, ChargerModel, ChargerStandard } from '../types';
 import AuthModal from './AuthModal.vue';
+import AboutPage from './AboutPage.vue';
 import CapacityPage from './CapacityPage.vue';
 import CasesPage from './CasesPage.vue';
 import ProductCard from './ProductCard.vue';
 import ThemeToggle from './ThemeToggle.vue';
 
 type CategoryFilter = ChargerCategory | 'all';
-type MainTab = 'products' | 'capacity' | 'cases' | 'contact';
+type MainTab = 'products' | 'about' | 'capacity' | 'cases' | 'contact';
 
 const STANDARD_OPTIONS: Array<{ label: ChargerStandard; value: ChargerStandard }> = [
   { label: '国标', value: '国标' },
@@ -147,6 +148,13 @@ function formatPrice(value: number | string | null): string {
             @click.prevent="switchTab('products')"
           >
             充电桩产品
+          </a>
+          <a
+            :class="{ 'is-active': activeTab === 'about' }"
+            href="#about"
+            @click.prevent="switchTab('about')"
+          >
+            走进奥能
           </a>
           <a
             :class="{ 'is-active': activeTab === 'capacity' }"
@@ -298,6 +306,7 @@ function formatPrice(value: number | string | null): string {
         <Empty v-else description="该类型暂时没有可展示的产品" />
       </section>
 
+      <AboutPage v-if="activeTab === 'about'" />
       <CapacityPage v-if="activeTab === 'capacity'" />
       <CasesPage v-if="activeTab === 'cases'" />
 

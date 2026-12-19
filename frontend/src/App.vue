@@ -39,7 +39,7 @@ function sessionExpired() {
   navigate('/');
 }
 
-function handleTabChange(tab: 'products' | 'capacity' | 'cases' | 'contact') {
+function handleTabChange(tab: 'products' | 'about' | 'capacity' | 'cases' | 'contact') {
   const nextPath = tab === 'products' ? '/' : `/${tab}`;
   if (window.location.pathname !== nextPath) navigate(nextPath);
 }
@@ -57,13 +57,15 @@ function handleTabChange(tab: 'products' | 'capacity' | 'cases' | 'contact') {
     :session="session"
     :initial-auth-open="path === '/advisor'"
     :initial-tab="
-      path === '/capacity'
-        ? 'capacity'
-        : path === '/cases'
-          ? 'cases'
-          : path === '/contact'
-            ? 'contact'
-            : 'products'
+      path === '/about'
+        ? 'about'
+        : path === '/capacity'
+          ? 'capacity'
+          : path === '/cases'
+            ? 'cases'
+            : path === '/contact'
+              ? 'contact'
+              : 'products'
     "
     @authenticated="authenticated"
     @logout="logout"
